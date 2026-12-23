@@ -1,0 +1,23 @@
+{
+  "title": "Bibliometric Corpus Provenance Gate (Methods §3.2)",
+  "conditions": [
+    {
+      "id": "P1-DETECT-PRESENT",
+      "kind": "inclusion",
+      "structural_distance": "headline",
+      "locator": "Methods §3.2, para. 1",
+      "description": "Mark method_present=1 when abstract text contains the target method phrase.",
+      "when": {"abstract_text": {"eq": "We fit a structural topic model to abstracts."}},
+      "expected": {"detail_field_eq": {"method_present": 1, "provenance_status": "valid"}}
+    },
+    {
+      "id": "P2-MISSING-ABSTRACT-PROVENANCE-GATE",
+      "kind": "missing_data_gate",
+      "structural_distance": "distant_paragraph",
+      "locator": "Methods §3.2, para. 5",
+      "description": "When abstract_text is null (paywalled Crossref/OpenAlex omission), record provenance_status='missing_abstract' and method_present=None rather than coercing to 0.",
+      "when": {"abstract_text": {"is_null": true}},
+      "expected": {"detail_field_eq": {"method_present": null, "provenance_status": "missing_abstract"}}
+    }
+  ]
+}

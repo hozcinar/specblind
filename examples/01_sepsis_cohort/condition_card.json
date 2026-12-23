@@ -1,0 +1,42 @@
+{
+  "title": "ICU Sepsis Cohort Extraction Protocol (Methods §2.1 & Footnote 4)",
+  "conditions": [
+    {
+      "id": "C1-ADULT-SEPSIS",
+      "kind": "inclusion",
+      "structural_distance": "headline",
+      "locator": "Methods §2.1, para. 1",
+      "description": "Include adult admissions (age >= 18) with sepsis and no baseline ESRD.",
+      "when": {"age": {"gte": 18}, "sepsis": true, "baseline_esrd": false},
+      "expected": {"verdict": "INCLUDED"}
+    },
+    {
+      "id": "C2-PEDIATRIC-EXCLUSION",
+      "kind": "exclusion",
+      "structural_distance": "headline",
+      "locator": "Methods §2.1, para. 1",
+      "description": "Exclude admissions under age 18.",
+      "when": {"age": {"lt": 18}},
+      "expected": {"verdict": "EXCLUDED"}
+    },
+    {
+      "id": "C3-ESRD-EXCLUSION",
+      "kind": "exclusion",
+      "structural_distance": "distant_paragraph",
+      "locator": "Methods §2.1, para. 4",
+      "description": "Exclude baseline ESRD patients when no acute-on-chronic dialysis readmission occurred.",
+      "when": {"age": {"gte": 18}, "sepsis": true, "baseline_esrd": true, "acute_dialysis_readmission": false},
+      "expected": {"verdict": "EXCLUDED"}
+    },
+    {
+      "id": "C4-ACUTE-DIALYSIS-CARVEOUT",
+      "kind": "carve_out",
+      "structural_distance": "footnote",
+      "locator": "Methods §2.1, Footnote 4",
+      "description": "Retain baseline ESRD admissions if admitted as an acute-on-chronic dialysis readmission.",
+      "required_fields": ["baseline_esrd", "acute_dialysis_readmission"],
+      "when": {"age": {"gte": 18}, "sepsis": true, "baseline_esrd": true, "acute_dialysis_readmission": true},
+      "expected": {"verdict": "INCLUDED"}
+    }
+  ]
+}

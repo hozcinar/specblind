@@ -1,0 +1,6 @@
+{
+  "age": {"type": "int", "probe_values": [16, 64]},
+  "sepsis": {"type": "bool"},
+  "baseline_esrd": {"type": "bool"},
+  "acute_dialysis_readmission": {"type": "bool"}
+}

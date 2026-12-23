@@ -1,0 +1,7 @@
+{
+  "abstract_text": {
+    "type": "str",
+    "nullable": true,
+    "probe_values": ["", "We fit a structural topic model to abstracts."]
+  }
+}
